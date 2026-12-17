@@ -1,7 +1,7 @@
 
 import React from 'react';
 import { TabType } from '../types';
-import { LayoutDashboard, UtensilsCrossed, CalendarCheck, Presentation, Database } from 'lucide-react';
+import { LayoutDashboard, UtensilsCrossed, CalendarCheck, Presentation, Database, Tv, Soup } from 'lucide-react';
 
 interface HeaderProps {
   activeTab: TabType;
@@ -14,6 +14,8 @@ const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab }) => {
     { type: TabType.ABONAMENT, icon: <LayoutDashboard size={18} /> },
     { type: TabType.TABLICA, icon: <Presentation size={18} />, label: 'MENU TV' },
     { type: TabType.DANIA, icon: <Database size={18} /> },
+    { type: TabType.WIDOK_DANIA, icon: <Tv size={18} /> },
+    { type: TabType.WIDOK_ZUPY, icon: <Soup size={18} /> },
   ];
 
   return (

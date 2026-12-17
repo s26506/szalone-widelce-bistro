@@ -2,7 +2,9 @@ export enum TabType {
   MENU = 'Planowanie Menu',
   ABONAMENT = 'Abonamenty',
   TABLICA = 'Menu TV',
-  DANIA = 'Baza Dań'
+  DANIA = 'Baza Dań',
+  WIDOK_DANIA = 'Widok Dania',
+  WIDOK_ZUPY = 'Widok Zupy'
 }
 
 export interface MenuItem {

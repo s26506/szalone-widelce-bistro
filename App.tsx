@@ -6,6 +6,7 @@ import Menu from './components/Menu';
 import Subscription from './components/Subscription';
 import Board from './components/Board';
 import Dishes from './components/Dishes';
+import TvView from './components/TvView';
 
 const App: React.FC = () => {
   const [activeTab, setActiveTab] = useState<TabType>(TabType.MENU);
@@ -24,6 +25,17 @@ const App: React.FC = () => {
         return <Menu key="default" mode="daily" apiEndpoint="/api/planner" />;
     }
   };
+
+  // Widoki TV – pełny ekran, bez nagłówka panelu
+  if (activeTab === TabType.WIDOK_DANIA || activeTab === TabType.WIDOK_ZUPY) {
+    return (
+      <TvView
+        key={activeTab}
+        screen={activeTab === TabType.WIDOK_DANIA ? 'dania' : 'zupy'}
+        onExit={() => setActiveTab(TabType.TABLICA)}
+      />
+    );
+  }
 
   return (
     <div className="min-h-screen flex flex-col selection:bg-red-200">
